@@ -1,7 +1,6 @@
 # iCloud Storage Plus
 
 [![Pub Version](https://img.shields.io/pub/v/icloud_storage_plus)](https://pub.dev/packages/icloud_storage_plus)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Jason-Holt-Digital/icloud_storage_plus)
 [![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20macOS-blue)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![style: very good analysis](https://img.shields.io/badge/style-very_good_analysis-B22C89.svg)](https://pub.dev/packages/very_good_analysis)
