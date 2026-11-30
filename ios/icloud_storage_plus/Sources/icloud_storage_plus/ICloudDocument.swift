@@ -85,6 +85,14 @@ class ICloudDocument: UIDocument {
         }
     }
 
+    /// `open` and `save` can fail before `read(from:)` or `writeContents` runs,
+    /// for example when file coordination fails. UIDocument reports those
+    /// errors only here.
+    override func handleError(_ error: Error, userInteractionPermitted: Bool) {
+        lastError = error
+        super.handleError(error, userInteractionPermitted: userInteractionPermitted)
+    }
+
     // MARK: - Initialization and Deinitialization
 
     override init(fileURL url: URL) {
