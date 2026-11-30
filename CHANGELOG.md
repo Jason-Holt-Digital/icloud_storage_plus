@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.5.1](https://github.com/Jason-Holt-Digital/icloud_storage_plus/compare/4.5.0...4.5.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **ios:** keep the system error when a download copy fails to open ([#79](https://github.com/Jason-Holt-Digital/icloud_storage_plus/issues/79)) ([2748b89](https://github.com/Jason-Holt-Digital/icloud_storage_plus/commit/2748b892218abfd193926e47b4b0de32a667f6db))
+
 ## [4.5.0](https://github.com/Jason-Holt-Digital/icloud_storage_plus/compare/4.4.0...4.5.0) (2026-11-27)
 
 
