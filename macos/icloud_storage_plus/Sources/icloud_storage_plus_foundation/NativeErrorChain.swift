@@ -53,11 +53,12 @@ final class PluginError: NSError, @unchecked Sendable {
     }
 
     required init?(coder: NSCoder) {
-        guard let rawValue = coder.decodeObject(
-            of: NSString.self,
-            forKey: Self.reasonCoderKey
-        ) as String?,
-              let reason = PluginErrorReason(rawValue: rawValue)
+        guard
+            let rawValue = coder.decodeObject(
+                of: NSString.self,
+                forKey: Self.reasonCoderKey
+            ) as String?,
+            let reason = PluginErrorReason(rawValue: rawValue)
         else { return nil }
         self.reason = reason
         super.init(coder: coder)

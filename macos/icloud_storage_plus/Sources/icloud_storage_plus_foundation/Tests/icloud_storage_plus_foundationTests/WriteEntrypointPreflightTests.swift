@@ -1,5 +1,6 @@
 import Foundation
 import XCTest
+
 @testable import icloud_storage_plus_foundation
 
 final class WriteEntrypointPreflightTests: XCTestCase {
@@ -7,7 +8,8 @@ final class WriteEntrypointPreflightTests: XCTestCase {
         let temporaryDirectory = try makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: temporaryDirectory) }
 
-        let expectedDirectory = temporaryDirectory
+        let expectedDirectory =
+            temporaryDirectory
             .appendingPathComponent("nested", isDirectory: true)
         let expectedFileURL = expectedDirectory.appendingPathComponent("file.txt")
         let expectation = expectation(description: "preflight work ran")

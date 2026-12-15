@@ -1,5 +1,6 @@
 import Foundation
 import XCTest
+
 @testable import icloud_storage_plus_foundation
 
 final class VersionExposureTests: XCTestCase {
@@ -82,10 +83,12 @@ final class VersionExposureTests: XCTestCase {
 
         let exposure = VersionExposure(
             enumerateUnresolved: { _ in
-                [VersionExposure.Descriptor(
-                    identifier: "v1",
-                    modificationDate: Date(timeIntervalSince1970: 100)
-                )]
+                [
+                    VersionExposure.Descriptor(
+                        identifier: "v1",
+                        modificationDate: Date(timeIntervalSince1970: 100)
+                    )
+                ]
             },
             copyVersionOut: { itemURL, identifier, destinationURL in
                 capturedItemURL = itemURL
@@ -131,10 +134,12 @@ final class VersionExposureTests: XCTestCase {
 
         let exposure = VersionExposure(
             enumerateUnresolved: { _ in
-                [VersionExposure.Descriptor(
-                    identifier: "v1",
-                    modificationDate: nil
-                )]
+                [
+                    VersionExposure.Descriptor(
+                        identifier: "v1",
+                        modificationDate: nil
+                    )
+                ]
             },
             copyVersionOut: { _, _, _ in
                 throw NSError(

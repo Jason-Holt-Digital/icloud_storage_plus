@@ -7,11 +7,11 @@ import PackageDescription
 let package = Package(
     name: "icloud_storage_plus",
     platforms: [
-        .macOS("10.15"),
+        .macOS("10.15")
     ],
     products: [
         // If the plugin name contains "_", replace with "-" for the library name.
-        .library(name: "icloud-storage-plus", targets: ["icloud_storage_plus"]),
+        .library(name: "icloud-storage-plus", targets: ["icloud_storage_plus"])
     ],
     dependencies: [],
     targets: [
@@ -48,11 +48,11 @@ let package = Package(
                 "icloud_storage_plus_cloudkit/CloudKitSyncChannel.swift",
             ],
             resources: [
-                .process("icloud_storage_plus/PrivacyInfo.xcprivacy"),
+                .process("icloud_storage_plus/PrivacyInfo.xcprivacy")
             ],
             cSettings: [
-                .headerSearchPath("icloud_storage_plus/include/icloud_storage_plus"),
+                .headerSearchPath("icloud_storage_plus/include/icloud_storage_plus")
             ]
-        ),
+        )
     ]
 )

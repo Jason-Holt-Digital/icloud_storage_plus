@@ -147,16 +147,17 @@ enum CoordinatedIO {
                     return
                 }
                 guard let result else {
-                    continuation.resume(throwing: CoordinateBridgeError.accessor(
-                        NSError(
-                            domain: CoordinatedReplaceWriter.replaceStateErrorDomain,
-                            code: CoordinatedReplaceWriter.coordinationReplaceStateCode,
-                            userInfo: [
-                                NSLocalizedDescriptionKey:
-                                    "Coordinated read accessor returned no value.",
-                            ]
-                        )
-                    ))
+                    continuation.resume(
+                        throwing: CoordinateBridgeError.accessor(
+                            NSError(
+                                domain: CoordinatedReplaceWriter.replaceStateErrorDomain,
+                                code: CoordinatedReplaceWriter.coordinationReplaceStateCode,
+                                userInfo: [
+                                    NSLocalizedDescriptionKey:
+                                        "Coordinated read accessor returned no value."
+                                ]
+                            )
+                        ))
                     return
                 }
                 continuation.resume(returning: result)
@@ -192,7 +193,8 @@ enum CoordinatedIO {
                     } catch let error as NSError
                         where error.domain == NSCocoaErrorDomain
                         && (error.code == NSFileReadNoSuchFileError
-                            || error.code == NSFileNoSuchFileError) {
+                            || error.code == NSFileNoSuchFileError)
+                    {
                         contents.append(nil)
                     } catch {
                         continuation.resume(

@@ -51,8 +51,9 @@ final class GatherSessionLifecycle {
 
     private func claimCancellationIfReady() -> Bool {
         guard initialGatherCompleted,
-              updatesCancelled,
-              !cancellationClaimed else {
+            updatesCancelled,
+            !cancellationClaimed
+        else {
             return false
         }
         cancellationClaimed = true

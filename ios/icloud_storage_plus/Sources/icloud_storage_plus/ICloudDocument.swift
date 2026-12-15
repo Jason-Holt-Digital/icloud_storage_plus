@@ -48,7 +48,7 @@ class ICloudDocument: UIDocument {
 
     override func writeContents(
         _ contents: Any,
-        andAttributes attributes: [AnyHashable : Any]?,
+        andAttributes attributes: [AnyHashable: Any]?,
         safelyTo url: URL,
         for saveOperation: UIDocument.SaveOperation
     ) throws {
@@ -186,11 +186,12 @@ class ICloudDocument: UIDocument {
         while input.hasBytesAvailable {
             let read = input.read(&buffer, maxLength: buffer.count)
             if read < 0 {
-                throw input.streamError ?? PluginError.make(
-                    .streamReadFailed,
-                    code: NSFileReadUnknownError,
-                    description: "Stream read error"
-                )
+                throw input.streamError
+                    ?? PluginError.make(
+                        .streamReadFailed,
+                        code: NSFileReadUnknownError,
+                        description: "Stream read error"
+                    )
             }
             if read == 0 {
                 break
@@ -206,14 +207,16 @@ class ICloudDocument: UIDocument {
                 // While rare for file-backed streams, it can also return 0. In a tight loop,
                 // a 0-byte write would spin forever; fail fast rather than hang the app.
                 if written <= 0 {
-                    let message = written == 0
+                    let message =
+                        written == 0
                         ? "Stream write returned 0 bytes (stalled); treating as failure"
                         : "Stream write error"
-                    throw output.streamError ?? PluginError.make(
-                        .streamWriteFailed,
-                        code: NSFileWriteUnknownError,
-                        description: message
-                    )
+                    throw output.streamError
+                        ?? PluginError.make(
+                            .streamWriteFailed,
+                            code: NSFileWriteUnknownError,
+                            description: message
+                        )
                 }
                 totalWritten += written
             }
@@ -244,7 +247,8 @@ final class ICloudInPlaceDocument: UIDocument {
         }
 
         if let fileWrapper = contents as? FileWrapper,
-           let data = fileWrapper.regularFileContents {
+            let data = fileWrapper.regularFileContents
+        {
             if data.isEmpty {
                 textContents = ""
                 return
@@ -297,7 +301,8 @@ final class ICloudInPlaceBinaryDocument: UIDocument {
         }
 
         if let fileWrapper = contents as? FileWrapper,
-           let data = fileWrapper.regularFileContents {
+            let data = fileWrapper.regularFileContents
+        {
             dataContents = data
             return
         }
@@ -338,11 +343,13 @@ extension ICloudStoragePlugin {
                     DebugHelper.log("Document closed: \(url.lastPathComponent)")
                 }
             } else {
-                let error = document.lastError ?? PluginError.make(
-                    .documentOpenFailed,
-                    code: NSFileReadUnknownError,
-                    description: "Failed to open document"
-                )
+                let error =
+                    document.lastError
+                    ?? PluginError.make(
+                        .documentOpenFailed,
+                        code: NSFileReadUnknownError,
+                        description: "Failed to open document"
+                    )
                 completion(error)
             }
         }
@@ -374,11 +381,13 @@ extension ICloudStoragePlugin {
                         completion(nil)
                     }
                 } else {
-                    let error = document.lastError ?? PluginError.make(
-                        .documentSaveFailed,
-                        code: NSFileWriteUnknownError,
-                        description: "Failed to save document"
-                    )
+                    let error =
+                        document.lastError
+                        ?? PluginError.make(
+                            .documentSaveFailed,
+                            code: NSFileWriteUnknownError,
+                            description: "Failed to save document"
+                        )
                     completion(error)
                 }
             }
@@ -404,7 +413,8 @@ extension ICloudStoragePlugin {
                 stateInfo["isSavingError"] = document.documentState.contains(.savingError)
 
                 if let attributes = try? FileManager.default.attributesOfItem(atPath: url.path),
-                   let modificationDate = attributes[.modificationDate] as? Date {
+                    let modificationDate = attributes[.modificationDate] as? Date
+                {
                     stateInfo["modificationDate"] = modificationDate.timeIntervalSince1970
                 }
 
@@ -416,11 +426,13 @@ extension ICloudStoragePlugin {
                     completion(stateInfo, nil)
                 }
             } else {
-                let error = document.lastError ?? PluginError.make(
-                    .documentOpenFailed,
-                    code: NSFileReadUnknownError,
-                    description: "Failed to open document"
-                )
+                let error =
+                    document.lastError
+                    ?? PluginError.make(
+                        .documentOpenFailed,
+                        code: NSFileReadUnknownError,
+                        description: "Failed to open document"
+                    )
                 completion(nil, error)
             }
         }
@@ -448,11 +460,13 @@ extension ICloudStoragePlugin {
                         completion(nil)
                     }
                 } else {
-                    let error = document.lastError ?? PluginError.make(
-                        .documentSaveFailed,
-                        code: NSFileWriteUnknownError,
-                        description: "Failed to save document"
-                    )
+                    let error =
+                        document.lastError
+                        ?? PluginError.make(
+                            .documentSaveFailed,
+                            code: NSFileWriteUnknownError,
+                            description: "Failed to save document"
+                        )
                     completion(error)
                 }
             }
@@ -481,11 +495,13 @@ extension ICloudStoragePlugin {
                         completion(nil)
                     }
                 } else {
-                    let error = document.lastError ?? PluginError.make(
-                        .documentSaveFailed,
-                        code: NSFileWriteUnknownError,
-                        description: "Failed to save document"
-                    )
+                    let error =
+                        document.lastError
+                        ?? PluginError.make(
+                            .documentSaveFailed,
+                            code: NSFileWriteUnknownError,
+                            description: "Failed to save document"
+                        )
                     completion(error)
                 }
             }

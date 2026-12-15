@@ -39,11 +39,12 @@ func streamCopyToURL(from sourceURL: URL, to destinationURL: URL) throws {
     while input.hasBytesAvailable {
         let read = input.read(&buffer, maxLength: buffer.count)
         if read < 0 {
-            throw input.streamError ?? PluginError.make(
-                .streamReadFailed,
-                code: NSFileReadUnknownError,
-                description: "Stream read error"
-            )
+            throw input.streamError
+                ?? PluginError.make(
+                    .streamReadFailed,
+                    code: NSFileReadUnknownError,
+                    description: "Stream read error"
+                )
         }
         if read == 0 {
             break
@@ -59,14 +60,16 @@ func streamCopyToURL(from sourceURL: URL, to destinationURL: URL) throws {
                 )
             }
             if written <= 0 {
-                let message = written == 0
+                let message =
+                    written == 0
                     ? "Stream write returned 0 bytes (stalled); treating as failure"
                     : "Stream write error"
-                throw output.streamError ?? PluginError.make(
-                    .streamWriteFailed,
-                    code: NSFileWriteUnknownError,
-                    description: message
-                )
+                throw output.streamError
+                    ?? PluginError.make(
+                        .streamWriteFailed,
+                        code: NSFileWriteUnknownError,
+                        description: message
+                    )
             }
             totalWritten += written
         }

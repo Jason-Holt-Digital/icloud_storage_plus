@@ -12,7 +12,7 @@ let package = Package(
         .library(
             name: "icloud_storage_plus_foundation",
             targets: ["icloud_storage_plus_foundation"]
-        ),
+        )
     ],
     targets: [
         .target(

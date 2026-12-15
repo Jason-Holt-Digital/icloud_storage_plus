@@ -15,7 +15,7 @@ concurrency:
 jobs:
   style-and-validation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -25,5 +25,18 @@ jobs:
           channel: stable
           cache: true
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      # The runner's Swift toolchain builds the pinned swift-format that scripts/check.sh requires.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: swift-format
+        with:
+          path: ~/swift-format
+          key: swift-format-604.0.0-${{ runner.os }}
+      - if: steps.swift-format.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 -b 604.0.0 https://github.com/swiftlang/swift-format.git "$RUNNER_TEMP/swift-format"
+          swift build -c release --product swift-format --package-path "$RUNNER_TEMP/swift-format"
+          mkdir -p ~/swift-format
+          cp "$RUNNER_TEMP/swift-format/.build/release/swift-format" ~/swift-format/
+      - run: echo "$HOME/swift-format" >> "$GITHUB_PATH"
       - run: flutter pub get
       - run: scripts/check.sh

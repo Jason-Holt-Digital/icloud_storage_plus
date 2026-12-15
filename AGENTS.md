@@ -128,9 +128,11 @@ that changed. Example-app changes may need widget or integration tests.
 Generate code only when changed generated inputs require it.
 
 Before you commit, run `flutter pub get` once, then `scripts/check.sh`. It
-needs Flutter, `uv`, and Node.js, and CI runs it on every pull request. To run
+needs Flutter, `uv`, Node.js, and swift-format 604.0.0
+(`brew install swift-format`), and CI runs it on every pull request. To run
 it on each commit, enable the hook with `git config core.hooksPath .githooks`.
-The script fails when Dart code is not `dart format` output, when `flutter
+The script fails when Dart code is not `dart format` output, when Swift code
+under `ios/` or `macos/` is not `swift-format format` output, when `flutter
 analyze` reports an issue, when a function's cyclomatic complexity (number of
 independent code paths) is above 15, when more than 6% of Dart and Swift lines
 are copied (the `macos/` mirror of `ios/` is skipped), when a Dart or Swift

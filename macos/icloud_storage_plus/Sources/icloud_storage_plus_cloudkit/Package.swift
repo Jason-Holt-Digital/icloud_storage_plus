@@ -14,7 +14,7 @@ let package = Package(
         .library(
             name: "icloud_storage_plus_cloudkit",
             targets: ["icloud_storage_plus_cloudkit"]
-        ),
+        )
     ],
     targets: [
         .target(

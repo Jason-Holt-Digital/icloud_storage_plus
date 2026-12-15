@@ -83,10 +83,12 @@ extension VersionExposure {
     /// `[String: Any]`) is the only way to produce a stable, round-
     /// trippable identifier for version selection on copy-out.
     static func archiveIdentifier(_ identifier: Any) -> String? {
-        guard let data = try? NSKeyedArchiver.archivedData(
-            withRootObject: identifier,
-            requiringSecureCoding: false
-        ) else {
+        guard
+            let data = try? NSKeyedArchiver.archivedData(
+                withRootObject: identifier,
+                requiringSecureCoding: false
+            )
+        else {
             return nil
         }
         return data.base64EncodedString()
@@ -122,15 +124,16 @@ extension VersionExposure {
             userInfo: [
                 NSLocalizedDescriptionKey:
                     "No unresolved conflict version matched the requested "
-                    + "identifier for \(itemURL.lastPathComponent).",
+                    + "identifier for \(itemURL.lastPathComponent)."
             ]
         )
     }
 
     static let live = VersionExposure(
         enumerateUnresolved: { url in
-            guard let versions =
-                NSFileVersion.unresolvedConflictVersionsOfItem(at: url)
+            guard
+                let versions =
+                    NSFileVersion.unresolvedConflictVersionsOfItem(at: url)
             else {
                 return []
             }
@@ -142,8 +145,9 @@ extension VersionExposure {
             }
         },
         copyVersionOut: { itemURL, identifier, destinationURL in
-            guard let versions =
-                NSFileVersion.unresolvedConflictVersionsOfItem(at: itemURL)
+            guard
+                let versions =
+                    NSFileVersion.unresolvedConflictVersionsOfItem(at: itemURL)
             else {
                 throw versionNotFoundError(itemURL: itemURL)
             }
@@ -159,9 +163,11 @@ extension VersionExposure {
             guard !identifier.isEmpty else {
                 throw versionNotFoundError(itemURL: itemURL)
             }
-            guard let version = versions.first(
-                where: { Self.identifier(for: $0) == identifier }
-            ) else {
+            guard
+                let version = versions.first(
+                    where: { Self.identifier(for: $0) == identifier }
+                )
+            else {
                 throw versionNotFoundError(itemURL: itemURL)
             }
             // `replaceItem(at:options:)` writes the version's bytes to
@@ -170,8 +176,9 @@ extension VersionExposure {
             _ = try version.replaceItem(at: destinationURL, options: [])
         },
         markConflictResolved: { url, removeOthers in
-            guard let versions =
-                NSFileVersion.unresolvedConflictVersionsOfItem(at: url)
+            guard
+                let versions =
+                    NSFileVersion.unresolvedConflictVersionsOfItem(at: url)
             else {
                 // No unresolved versions: idempotent no-op (VAL-MUT-045).
                 return

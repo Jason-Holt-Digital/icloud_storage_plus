@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Style and validation checks shared by the pre-commit hook and CI.
-# Requires Flutter, uv (for lizard), and Node.js (for jscpd).
+# Requires Flutter, uv (for lizard), Node.js (for jscpd), and swift-format 604.0.0.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
@@ -12,6 +12,17 @@ fail() {
 
 echo "==> Formatting (dart format)"
 dart format --output=none --set-exit-if-changed lib test example/lib || fail "run: dart format lib test example/lib"
+
+echo "==> Swift formatting (swift-format 604.0.0, see .swift-format)"
+# Pinned because swift-format releases format the same code differently.
+if [[ "$(swift-format --version 2>/dev/null)" != "604.0.0" ]]; then
+  fail "install swift-format 604.0.0 (brew install swift-format, or build tag 604.0.0 of github.com/swiftlang/swift-format)"
+else
+  while IFS= read -r -d '' file; do
+    [[ -f "$file" ]] || continue
+    swift-format format "$file" | cmp -s - "$file" || fail "$file differs from swift-format output; run: swift-format format -i -r ios macos"
+  done < <(git ls-files -z 'ios/*.swift' 'macos/*.swift')
+fi
 
 echo "==> Static analysis (flutter analyze)"
 flutter analyze || fail "flutter analyze reported issues"

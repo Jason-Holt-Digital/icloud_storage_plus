@@ -12,9 +12,11 @@ struct WriteEntrypointPreflight {
     let createDirectory: CreateDirectory
 
     func containerURL(containerId: String) async throws -> URL {
-        guard let containerURL = await ubiquityContainerResolver.resolve(
-            containerId: containerId
-        ) else {
+        guard
+            let containerURL = await ubiquityContainerResolver.resolve(
+                containerId: containerId
+            )
+        else {
             throw Self.containerUnavailableError()
         }
 
@@ -60,7 +62,7 @@ extension WriteEntrypointPreflight {
             code: containerUnavailableErrorCode,
             userInfo: [
                 NSLocalizedDescriptionKey:
-                    "Unable to access the requested iCloud container.",
+                    "Unable to access the requested iCloud container."
             ]
         )
     }
