@@ -6,6 +6,9 @@ analyzer:
     # that the root analyzer cannot resolve properly
     - example/**
     - pigeons/**
+    - build/**
+    - ios/**
+    - macos/**
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options

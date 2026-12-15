@@ -1,0 +1,6 @@
+# Functions above CCN 15 that predate the complexity check in scripts/check.sh.
+# Remove an entry once its function is split; do not add new ones.
+ios/icloud_storage_plus/Sources/icloud_storage_plus/iOSICloudStoragePlugin.swift:handle, downloadFile
+macos/icloud_storage_plus/Sources/icloud_storage_plus/macOSICloudStoragePlugin.swift:handle, downloadFile
+ios/icloud_storage_plus/Sources/icloud_storage_plus_cloudkit/CloudKitSyncChannel.swift:perform
+macos/icloud_storage_plus/Sources/icloud_storage_plus_cloudkit/CloudKitSyncChannel.swift:perform
