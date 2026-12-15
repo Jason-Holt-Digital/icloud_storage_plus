@@ -134,7 +134,7 @@ it on each commit, enable the hook with `git config core.hooksPath .githooks`.
 The script fails when Dart code is not `dart format` output, when Swift code
 under `ios/` or `macos/` is not `swift-format format` output, when `flutter
 analyze` reports an issue, when a function's cyclomatic complexity (number of
-independent code paths) is above 15, when more than 5% of Dart and Swift lines
+independent code paths) is above 15, when more than 6% of Dart and Swift lines
 are copied (the `macos/` mirror of `ios/` is skipped), when a Dart or Swift
 file is over 3000 lines or any file is over 512 KB, or when a `TODO`, `FIXME`,
 or `HACK` comment has no GitHub issue link. When a function is too complex,

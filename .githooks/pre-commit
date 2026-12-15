@@ -1,3 +1,12 @@
 #!/usr/bin/env bash
 # Enable with: git config core.hooksPath .githooks
+set -euo pipefail
+# scripts/check.sh reads the working tree. A staged file with unstaged edits
+# would be checked in a different state from the one being committed.
+partly_staged=$(comm -12 <(git diff --cached --name-only | sort) <(git diff --name-only | sort))
+if [[ -n "$partly_staged" ]]; then
+  echo "error: stage or stash the unstaged edits in these files so the checks see what you commit:" >&2
+  echo "$partly_staged" >&2
+  exit 1
+fi
 exec "$(git rev-parse --show-toplevel)/scripts/check.sh"
