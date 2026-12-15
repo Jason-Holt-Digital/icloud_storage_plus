@@ -127,6 +127,18 @@ Use `flutter analyze`, `flutter test`, and targeted native tests for native code
 that changed. Example-app changes may need widget or integration tests.
 Generate code only when changed generated inputs require it.
 
+Before you commit, run `flutter pub get` once, then `scripts/check.sh`. It
+needs Flutter, `uv`, and Node.js, and CI runs it on every pull request. To run
+it on each commit, enable the hook with `git config core.hooksPath .githooks`.
+The script fails when Dart code is not `dart format` output, when `flutter
+analyze` reports an issue, when a function's cyclomatic complexity (number of
+independent code paths) is above 15, when more than 5% of Dart and Swift lines
+are copied (the `macos/` mirror of `ios/` is skipped), when a Dart or Swift
+file is over 3000 lines or any file is over 512 KB, or when a `TODO`, `FIXME`,
+or `HACK` comment has no GitHub issue link. When a function is too complex,
+split it. Remove its entry from `scripts/lizard-baseline.txt` once it is split,
+and never add entries.
+
 Tests should cover argument validation, path handling, method-channel behavior,
 and local file-operation decisions. Do not invent native payload-emission tests,
 channel payload contracts, or sync simulations for Apple-owned behavior.
