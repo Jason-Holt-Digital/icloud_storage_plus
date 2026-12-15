@@ -1,5 +1,6 @@
 import Foundation
 import XCTest
+
 @testable import icloud_storage_plus_foundation
 
 /// `NSLock`-guarded ordered event log + counter for lane timing assertions.
@@ -8,17 +9,20 @@ private final class LockedEventLog: @unchecked Sendable {
     private var _events: [String] = []
 
     var events: [String] {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         return _events
     }
 
     func append(_ event: String) {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         _events.append(event)
     }
 
     func reset() {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         _events.removeAll()
     }
 }
@@ -33,12 +37,14 @@ private final class OverlapTracker: @unchecked Sendable {
     private var completed = 0
 
     var maxConcurrentValue: Int {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         return maxConcurrent
     }
 
     var completedValue: Int {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         return completed
     }
 
@@ -360,9 +366,11 @@ final class PerPathMutationLaneTests: XCTestCase {
         let distinctPaths = 10
 
         for index in 0..<distinctPaths {
-            _ = try? await lane.withLane(for: URL(
-                fileURLWithPath: "/tmp/container/file-\(index).json"
-            )) {
+            _ = try? await lane.withLane(
+                for: URL(
+                    fileURLWithPath: "/tmp/container/file-\(index).json"
+                )
+            ) {
                 try await Task.sleep(nanoseconds: 1_000_000)
             }
         }
@@ -526,9 +534,11 @@ final class PerPathMutationLaneTests: XCTestCase {
             await withTaskGroup(of: Void.self) { group in
                 for index in 0..<4 {
                     group.addTask {
-                        _ = try? await lane.withLane(for: URL(
-                            fileURLWithPath: "/tmp/container/bulk-\(index).json"
-                        )) {
+                        _ = try? await lane.withLane(
+                            for: URL(
+                                fileURLWithPath: "/tmp/container/bulk-\(index).json"
+                            )
+                        ) {
                             bulkStarted.signal()
                             releaseBulk.wait()
                         }

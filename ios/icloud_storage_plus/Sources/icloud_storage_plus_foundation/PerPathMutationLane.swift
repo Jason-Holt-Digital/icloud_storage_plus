@@ -58,7 +58,8 @@ final class PerPathMutationLane: @unchecked Sendable {
 
     /// Test/inspection hook: the number of lanes currently retained.
     var laneMapSize: Int {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         return lanes.count
     }
 
@@ -212,35 +213,37 @@ private final class AsyncMutex: @unchecked Sendable {
         // concurrent `release()` cannot run while there is no holder
         // (available == true means nothing is holding the mutex).
         let waiter = Waiter()
-        try await withTaskCancellationHandler(operation: {
-            try await withCheckedThrowingContinuation {
-                (cont: CheckedContinuation<Void, Error>) in
+        try await withTaskCancellationHandler(
+            operation: {
+                try await withCheckedThrowingContinuation {
+                    (cont: CheckedContinuation<Void, Error>) in
+                    lock.lock()
+                    if Task.isCancelled {
+                        lock.unlock()
+                        cont.resume(throwing: CancellationError())
+                    } else if available {
+                        available = false
+                        lock.unlock()
+                        cont.resume()
+                    } else {
+                        waiter.continuation = cont
+                        waiters.append(waiter)
+                        lock.unlock()
+                    }
+                }
+            },
+            onCancel: {
                 lock.lock()
-                if Task.isCancelled {
+                if let idx = waiters.firstIndex(where: { $0 === waiter }) {
+                    waiters.remove(at: idx)
+                    let cont = waiter.continuation
+                    waiter.continuation = nil
                     lock.unlock()
-                    cont.resume(throwing: CancellationError())
-                } else if available {
-                    available = false
-                    lock.unlock()
-                    cont.resume()
+                    cont?.resume(throwing: CancellationError())
                 } else {
-                    waiter.continuation = cont
-                    waiters.append(waiter)
                     lock.unlock()
                 }
-            }
-        }, onCancel: {
-            lock.lock()
-            if let idx = waiters.firstIndex(where: { $0 === waiter }) {
-                waiters.remove(at: idx)
-                let cont = waiter.continuation
-                waiter.continuation = nil
-                lock.unlock()
-                cont?.resume(throwing: CancellationError())
-            } else {
-                lock.unlock()
-            }
-        })
+            })
     }
 
     func release() {

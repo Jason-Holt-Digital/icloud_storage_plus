@@ -50,7 +50,8 @@ struct CoordinatedReplaceWriter {
         try verifyDestination(destinationURL)
 
         let replacementDirectory = try createReplacementDirectory(destinationURL)
-        let replacementURL = replacementDirectory
+        let replacementURL =
+            replacementDirectory
             .appendingPathComponent(destinationURL.lastPathComponent)
 
         do {
@@ -91,7 +92,7 @@ extension CoordinatedReplaceWriter {
             code: directoryReplaceStateCode,
             userInfo: [
                 NSLocalizedDescriptionKey:
-                    "Cannot replace an existing directory with file content.",
+                    "Cannot replace an existing directory with file content."
             ]
         )
     }
@@ -154,9 +155,10 @@ extension CoordinatedReplaceWriter {
                     }
 
                     if let coordinationError {
-                        continuation.resume(throwing: Self.coordinationError(
-                            underlying: coordinationError
-                        ))
+                        continuation.resume(
+                            throwing: Self.coordinationError(
+                                underlying: coordinationError
+                            ))
                         return
                     }
                     if let accessError {
@@ -204,10 +206,11 @@ extension CoordinatedReplaceWriter {
                 filePresenter: filePresenter
             ),
             replaceItem: { destinationURL, replacementURL in
-                let resultingURL = try FileManager.default.replaceItemAt(
-                    destinationURL,
-                    withItemAt: replacementURL
-                ) ?? destinationURL
+                let resultingURL =
+                    try FileManager.default.replaceItemAt(
+                        destinationURL,
+                        withItemAt: replacementURL
+                    ) ?? destinationURL
                 afterSuccessfulReplace(resultingURL)
             },
             removeItem: { url in

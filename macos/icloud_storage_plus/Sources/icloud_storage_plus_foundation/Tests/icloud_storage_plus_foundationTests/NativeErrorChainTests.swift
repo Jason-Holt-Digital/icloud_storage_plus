@@ -1,5 +1,6 @@
 import Foundation
 import XCTest
+
 @testable import icloud_storage_plus_foundation
 
 /// Each failure that reaches Flutter as the same `NSCocoaErrorDomain` 256
@@ -124,11 +125,13 @@ final class NativeErrorChainTests: XCTestCase {
             links(foundationReadError(errno: $0))
         }
 
-        XCTAssertEqual(chains, [
-            ["NSCocoaErrorDomain 256", "NSPOSIXErrorDomain 11"],
-            ["NSCocoaErrorDomain 256", "NSPOSIXErrorDomain 60"],
-            ["NSCocoaErrorDomain 256", "NSPOSIXErrorDomain 5"],
-        ])
+        XCTAssertEqual(
+            chains,
+            [
+                ["NSCocoaErrorDomain 256", "NSPOSIXErrorDomain 11"],
+                ["NSCocoaErrorDomain 256", "NSPOSIXErrorDomain 60"],
+                ["NSCocoaErrorDomain 256", "NSPOSIXErrorDomain 5"],
+            ])
     }
 
     func testPluginBuiltDocumentErrorsCarryTheirReason() {
@@ -142,11 +145,13 @@ final class NativeErrorChainTests: XCTestCase {
             links(PluginError.make($0, code: NSFileReadUnknownError, description: "x"))
         }
 
-        XCTAssertEqual(chains, [
-            ["NSCocoaErrorDomain 256 documentOpenFailed"],
-            ["NSCocoaErrorDomain 256 invalidUTF8TextInFileWrapper"],
-            ["NSCocoaErrorDomain 256 unsupportedDocumentContents"],
-        ])
+        XCTAssertEqual(
+            chains,
+            [
+                ["NSCocoaErrorDomain 256 documentOpenFailed"],
+                ["NSCocoaErrorDomain 256 invalidUTF8TextInFileWrapper"],
+                ["NSCocoaErrorDomain 256 unsupportedDocumentContents"],
+            ])
     }
 
     func testPluginErrorDescribesItselfLikeThePlainErrorItReplaced() {

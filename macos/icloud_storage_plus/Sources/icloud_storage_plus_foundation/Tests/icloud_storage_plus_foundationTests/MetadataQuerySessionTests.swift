@@ -1,5 +1,6 @@
 import Foundation
 import XCTest
+
 @testable import icloud_storage_plus_foundation
 
 final class MetadataQuerySessionTests: XCTestCase {
@@ -95,7 +96,8 @@ final class MetadataQuerySessionTests: XCTestCase {
         for index in 0..<100 {
             group.enter()
             queue.async {
-                let claimed = index.isMultiple(of: 2)
+                let claimed =
+                    index.isMultiple(of: 2)
                     ? lifecycle.initialGatherDidComplete()
                     : lifecycle.updatesDidCancel()
                 if claimed {

@@ -1,5 +1,6 @@
 import Foundation
 import XCTest
+
 @testable import icloud_storage_plus_foundation
 
 /// `NSLock`-guarded counter the sync seam closures can mutate.
@@ -12,20 +13,24 @@ private final class LockedCallbacks: @unchecked Sendable {
     private var _replaceItemCount = 0
 
     var verifyDestinationCount: Int {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         return _verifyDestinationCount
     }
     var replaceItemCount: Int {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         return _replaceItemCount
     }
 
     func bumpVerify() {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         _verifyDestinationCount += 1
     }
     func bumpReplace() {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         _replaceItemCount += 1
     }
 }
@@ -36,12 +41,14 @@ private final class LockedCallLog: @unchecked Sendable {
     private var _events: [String] = []
 
     var events: [String] {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         return _events
     }
 
     func append(_ event: String) {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         _events.append(event)
     }
 }
@@ -52,12 +59,14 @@ private final class LockedReplacementResult: @unchecked Sendable {
     private var _contents: Data?
 
     var count: Int {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         return _count
     }
 
     var contents: Data? {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         return _contents
     }
 
@@ -85,17 +94,20 @@ private final class RecordingFilePresenter: NSObject, NSFilePresenter,
     private var _didObserveChange = false
 
     var didRelinquishToWriter: Bool {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         return _didRelinquishToWriter
     }
 
     var didAccommodateDeletion: Bool {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         return _didAccommodateDeletion
     }
 
     var didObserveChange: Bool {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         return _didObserveChange
     }
 
@@ -104,9 +116,10 @@ private final class RecordingFilePresenter: NSObject, NSFilePresenter,
     }
 
     func relinquishPresentedItem(
-        toWriter writer: @escaping @Sendable (
-            (@Sendable () -> Void)?
-        ) -> Void
+        toWriter writer:
+            @escaping @Sendable (
+                (@Sendable () -> Void)?
+            ) -> Void
     ) {
         lock.lock()
         _didRelinquishToWriter = true
@@ -155,9 +168,9 @@ private final class BaselineFilteringPresenter: NSObject, NSFilePresenter,
         onStart: {},
         onCancel: {},
         emit: { [weak self] payload in
-            guard payload["kind"] as? String ==
-                DocumentChangeKind.invalidation.rawValue,
-                let self else { return }
+            guard payload["kind"] as? String == DocumentChangeKind.invalidation.rawValue,
+                let self
+            else { return }
             lock.lock()
             _invalidationCount += 1
             lock.unlock()
@@ -165,7 +178,8 @@ private final class BaselineFilteringPresenter: NSObject, NSFilePresenter,
     )
 
     var invalidationCount: Int {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        defer { lock.unlock() }
         return _invalidationCount
     }
 
@@ -192,13 +206,14 @@ private final class BaselineFilteringPresenter: NSObject, NSFilePresenter,
 
     func presentedItemDidChange() {
         guard let presentedItemURL,
-              let attributes = try? FileManager.default.attributesOfItem(
+            let attributes = try? FileManager.default.attributesOfItem(
                 atPath: presentedItemURL.path
-              ),
-              let modificationDate = attributes[.modificationDate] as? Date,
-              observation.consumeContentChange(
+            ),
+            let modificationDate = attributes[.modificationDate] as? Date,
+            observation.consumeContentChange(
                 modificationDate: modificationDate
-              ) else { return }
+            )
+        else { return }
         observation.emit(kind: .invalidation)
     }
 }
@@ -499,7 +514,7 @@ final class CoordinatedReplaceWriterTests: XCTestCase {
                     code: 4,
                     userInfo: [
                         NSLocalizedDescriptionKey:
-                            "Cannot replace an existing directory with file content.",
+                            "Cannot replace an existing directory with file content."
                     ]
                 )
             },
@@ -605,8 +620,9 @@ final class CoordinatedReplaceWriterTests: XCTestCase {
             url, accessor in try accessor(url)
         },
         replaceItem: @escaping CoordinatedReplaceWriter.ReplaceItem = { _, _ in },
-        createReplacementDirectory: @escaping CoordinatedReplaceWriter.CreateReplacementDirectory
-            = { _ in URL(fileURLWithPath: "/tmp/replacement") },
+        createReplacementDirectory: @escaping CoordinatedReplaceWriter.CreateReplacementDirectory = { _ in
+            URL(fileURLWithPath: "/tmp/replacement")
+        },
         removeItem: @escaping CoordinatedReplaceWriter.RemoveItem = { _ in }
     ) -> CoordinatedReplaceWriter {
         CoordinatedReplaceWriter(
@@ -793,9 +809,10 @@ final class CoordinatedReplaceWriterTests: XCTestCase {
         )
 
         let tempRoot = FileManager.default.temporaryDirectory.path
-        let tempContents = (try? FileManager.default.contentsOfDirectory(
-            atPath: tempRoot
-        )) ?? []
+        let tempContents =
+            (try? FileManager.default.contentsOfDirectory(
+                atPath: tempRoot
+            )) ?? []
         let leftoverTemps = tempContents.filter {
             $0.contains("itemReplacementDirectory")
                 || $0.contains("( iCloud Documents )")
@@ -810,7 +827,8 @@ final class CoordinatedReplaceWriterTests: XCTestCase {
         let temporaryDirectory = try makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: temporaryDirectory) }
 
-        let nestedDirectory = temporaryDirectory
+        let nestedDirectory =
+            temporaryDirectory
             .appendingPathComponent("folder", isDirectory: true)
         try FileManager.default.createDirectory(
             at: nestedDirectory,

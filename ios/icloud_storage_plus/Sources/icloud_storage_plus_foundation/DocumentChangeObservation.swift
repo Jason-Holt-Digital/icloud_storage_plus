@@ -186,7 +186,8 @@ final class DeferredCancellationHandler {
 
         let handlerToRun = handler
         handler = nil
-        state = handlerToRun == nil
+        state =
+            handlerToRun == nil
             ? .cancelledAwaitingHandler
             : .cancelledDelivered
         return handlerToRun
@@ -261,8 +262,8 @@ final class StreamEventDelivery<Event> {
     }
 }
 
-private extension NSLock {
-    func withLock<T>(_ body: () throws -> T) rethrows -> T {
+extension NSLock {
+    fileprivate func withLock<T>(_ body: () throws -> T) rethrows -> T {
         lock()
         defer { unlock() }
         return try body()

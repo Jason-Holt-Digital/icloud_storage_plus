@@ -39,10 +39,12 @@ class ICloudDocument: NSDocument {
         changeObservationLock.unlock()
     }
 
-    private var presentedItemChangeState: (
-        passive: Bool,
-        observation: DocumentChangeObservation?
-    ) {
+    private var presentedItemChangeState:
+        (
+            passive: Bool,
+            observation: DocumentChangeObservation?
+        )
+    {
         changeObservationLock.lock()
         defer { changeObservationLock.unlock() }
         return (isPassiveChangePresenter, _changeObservation)
@@ -50,7 +52,8 @@ class ICloudDocument: NSDocument {
 
     func startPassiveChangePresentation() throws {
         guard let fileURL,
-              let observation = changeObservation else {
+            let observation = changeObservation
+        else {
             throw PluginError.make(
                 .observationWithoutFileURL,
                 code: NSFileReadUnknownError,
@@ -201,7 +204,8 @@ class ICloudDocument: NSDocument {
         }
 
         guard let observation = state.observation,
-              let fileURL else { return }
+            let fileURL
+        else { return }
 
         // Coordinate off the presenter's operation queue: a slow iCloud/File
         // Provider read must not block subsequent presenter callbacks or the
@@ -220,7 +224,8 @@ class ICloudDocument: NSDocument {
                     NSFileVersion.unresolvedConflictVersionsOfItem(
                         at: coordinatedURL
                     ),
-                    !conflictVersions.isEmpty {
+                    !conflictVersions.isEmpty
+                {
                     observation.emit(kind: .conflict)
                     // Conflict policy is app-owned. The plugin only surfaces
                     // the conflict; it never auto-resolves-and-deletes losing
@@ -234,11 +239,14 @@ class ICloudDocument: NSDocument {
                     return
                 }
 
-                guard let modificationDate = try? self.contentModificationDate(
-                    at: coordinatedURL
-                ), observation.consumeContentChange(
-                    modificationDate: modificationDate
-                ) else {
+                guard
+                    let modificationDate = try? self.contentModificationDate(
+                        at: coordinatedURL
+                    ),
+                    observation.consumeContentChange(
+                        modificationDate: modificationDate
+                    )
+                else {
                     return
                 }
 
@@ -299,11 +307,12 @@ class ICloudDocument: NSDocument {
         while input.hasBytesAvailable {
             let read = input.read(&buffer, maxLength: buffer.count)
             if read < 0 {
-                throw input.streamError ?? PluginError.make(
-                    .streamReadFailed,
-                    code: NSFileReadUnknownError,
-                    description: "Stream read error"
-                )
+                throw input.streamError
+                    ?? PluginError.make(
+                        .streamReadFailed,
+                        code: NSFileReadUnknownError,
+                        description: "Stream read error"
+                    )
             }
             if read == 0 {
                 break
@@ -319,14 +328,16 @@ class ICloudDocument: NSDocument {
                 // While rare for file-backed streams, it can also return 0. In a tight loop,
                 // a 0-byte write would spin forever; fail fast rather than hang the app.
                 if written <= 0 {
-                    let message = written == 0
+                    let message =
+                        written == 0
                         ? "Stream write returned 0 bytes (stalled); treating as failure"
                         : "Stream write error"
-                    throw output.streamError ?? PluginError.make(
-                        .streamWriteFailed,
-                        code: NSFileWriteUnknownError,
-                        description: message
-                    )
+                    throw output.streamError
+                        ?? PluginError.make(
+                            .streamWriteFailed,
+                            code: NSFileWriteUnknownError,
+                            description: message
+                        )
                 }
                 totalWritten += written
             }
