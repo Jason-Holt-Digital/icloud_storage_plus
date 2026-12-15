@@ -19,6 +19,7 @@ if [[ "$(swift-format --version 2>/dev/null)" != "604.0.0" ]]; then
   fail "install swift-format 604.0.0 (brew install swift-format, or build tag 604.0.0 of github.com/swiftlang/swift-format)"
 else
   while IFS= read -r -d '' file; do
+    [[ -f "$file" ]] || continue
     swift-format format "$file" | cmp -s - "$file" || fail "$file differs from swift-format output; run: swift-format format -i -r ios macos"
   done < <(git ls-files -z 'ios/*.swift' 'macos/*.swift')
 fi
