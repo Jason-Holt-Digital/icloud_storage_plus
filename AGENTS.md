@@ -97,25 +97,9 @@ For Swift or CloudKit work, use the `axiom-data` (cloud sync, CloudKit) and
 and check the change against Swift and CloudKit best practice, including Apple's
 [`sample-cloudkit-sync-engine`](https://github.com/apple/sample-cloudkit-sync-engine).
 
-Complete requested changes through affected local checks and fix failures caused
-by the change without asking for approval at each step. Report unrelated failures
-without expanding scope. Ask only when a missing decision changes the public
-contract, project scope, or approved ownership boundary.
-
-
-For Flutter widget, layout, or platform behavior, use the
-[Flutter docs](https://docs.flutter.dev/) and [API reference](https://api.flutter.dev/).
-For Dart language or core-library behavior, use the
-[Dart language docs](https://dart.dev/language) and [API reference](https://api.dart.dev/).
-For plugin platform boundaries, use the
-[Flutter plugin docs](https://docs.flutter.dev/packages-and-plugins/developing-packages).
-For package APIs, use `https://pub.dev/documentation/PACKAGE/VERSION/` with the
-resolved version in `pubspec.lock`. Use live official docs, not downloaded copies.
-
 ## Verification
 
-Unit tests should check real plugin rules and edge cases, not repeat their own
-setup or implementation. They do not prove end-to-end native file behavior.
+Unit tests do not prove end-to-end native file behavior.
 For runtime verification, exercise the example app on a supported physical
 device or simulator while capturing debug and platform logs. Use
 [Patrol](https://patrol.leancode.co/documentation) for repeatable Flutter/native
@@ -136,6 +120,6 @@ sync. Do not require top-level `swift build` unless the changed code belongs to
 a Swift package that supports it. Do not require post-release Sentry validation
 for this plugin.
 
-Preserve unrelated files and local changes. Keep Dart API and platform ownership
+Keep Dart API and platform ownership
 separate; platform implementations extend the platform interface and verify its
 token. Follow the repository's existing analysis configuration.
